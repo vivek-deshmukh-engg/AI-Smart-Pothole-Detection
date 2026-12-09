@@ -1,0 +1,4 @@
+PyYAML>=6.0
+# Optional model training/inference stack:
+# ultralytics>=8.3
+# opencv-python>=4.8
