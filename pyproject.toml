@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-pothole-pipeline"
+version = "0.1.0"
+description = "Dataset validation, YOLO training/inference and GPS report export for pothole detection"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+ai = ["ultralytics>=8.3", "opencv-python>=4.8"]
+dev = []
+
+[project.scripts]
+pothole-check-dataset = "pothole_pipeline.dataset:main"
+pothole-train = "pothole_pipeline.train:main"
+pothole-infer = "pothole_pipeline.infer:main"
+pothole-export-geojson = "pothole_pipeline.geojson:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
