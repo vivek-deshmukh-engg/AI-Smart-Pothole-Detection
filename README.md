@@ -1,6 +1,6 @@
 # AI-Based Smart Pothole Detection and Geo-Tagged Reporting
 
-A Python reference pipeline for validating a YOLO object-detection dataset, training/inferencing a user-supplied pothole detector, and associating detections with GPS records to create GeoJSON reports.
+A Python reference pipeline for validating a YOLO object-detection dataset, training/inferencing a user-supplied pothole detector, and associating detections with GPS records to create GeoJSON reports. The proposed toll/reward feature is not implemented in this repository.
 
 > **Honest implementation status:** The repository contains dataset validation, configurable YOLO training and inference entry points, CSV export of detected boxes, GPS-validity-aware GeoJSON generation, unit tests and a CI workflow. No pothole dataset, trained weights, measured accuracy, camera/GPS hardware integration or road test results are included. The model must be trained using a real, permission-cleared dataset before inference can be performed.
 
@@ -165,7 +165,11 @@ For a meaningful model report, measure:
 
 Split data by location or recording session where possible to reduce near-duplicate leakage. Do not report training accuracy as test performance.
 
-## 10. Limitations and safety
+## 10. Toll/reward concept — not implemented
+
+The project title mentions a geo-tagged toll/reward system, but the current code stops at generating candidate GeoJSON reports for human review. It does not identify road ownership, verify that a pothole is actionable, assign a reward, collect a toll, process a payment, maintain a user wallet or prevent duplicate/fraudulent reports. Those features require an approved authority workflow, identity and privacy design, secure payment infrastructure, auditability and dispute handling. Do not present them as completed features.
+
+## 11. Limitations and safety
 
 - No dataset or trained weights are bundled.
 - GPS capture hardware and camera acquisition are not implemented in this repository; the GPS CSV is an integration contract.
