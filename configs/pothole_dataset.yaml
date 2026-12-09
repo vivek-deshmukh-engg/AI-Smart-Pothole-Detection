@@ -1,0 +1,8 @@
+# Template only. Replace paths and class names with your actual labelled dataset.
+# The paths below are examples and do not point to a dataset bundled in this repository.
+path: ../your-pothole-dataset
+train: images/train
+val: images/val
+
+names:
+  0: pothole
